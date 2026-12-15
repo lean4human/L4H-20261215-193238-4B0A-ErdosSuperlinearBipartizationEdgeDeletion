@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "有限图和可数图通过顶点自着色可知色数至多为 ℵ₀，因而不满足该等式。",
+      "clause": "graph",
+      "conclusion": "任一满足该色数条件的图都须满足后接的全序列极限。",
+      "definitions": "SimpleGraph V 编码无环无重边的无向简单图。色数使用 Cardinal.{u}。",
+      "dependencies": "SimpleGraph、Cardinal 及自定义 erdos111ChromaticCardinal。",
+      "hypotheses": "色数等于第一不可数基数 ℵ₁。这与 Er87 第二段及现代索引第二问一致。",
+      "nonvacuity": "取 ℵ₁ 个顶点上的完全图。其合法着色必须是单射，顶点自着色达到 ℵ₁。",
+      "quantifiers": "对给定宇宙中的每个顶点类型 V 和每个简单图 G 全称量化。目标声明本身对宇宙 u 多态。",
+      "scope_and_credit": "Er87 第 7 问由 Erdős 记录并归于 Hajnal、Szemerédi 与 Erdős。首段的 ℵ₀ 色存在问关联索引第 74 问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空顶点集允许空颜色类型。对任意 V，恒有使用 V 作为颜色类型的合法自着色。",
+      "clause": "chromatic-number",
+      "conclusion": "冻结定义给出普通基数色数，因此 ℵ₁ 等式采用通常的图论含义。",
+      "definitions": "Cardinal.mk α 取得颜色类型基数，Nonempty (G.Coloring α) 断言存在合法顶点着色。基数良序使非空候选集的 sInf 取得最小值。",
+      "dependencies": "Mathlib 的 Cardinal、Cardinal.mk、基数序和 SimpleGraph.Coloring。",
+      "hypotheses": "V 与 α 均在 Type u。色数至多为顶点基数，更小的颜色基数可由同宇宙类型代表，着色可沿颜色类型的双射搬运。更高宇宙的颜色类型也可限制到实际使用的颜色。",
+      "nonvacuity": "V 本身提供候选色集。任意 κ 小于顶点基数时，可取同宇宙代表检验能否使用 κ 色。",
+      "quantifiers": "对每个 G，在同一宇宙的所有颜色类型 α 中取允许合法着色的最小基数。",
+      "scope_and_credit": "定义体与 Plasma AI 的 Challenge.lean 及 Statement.lean 一致。固定 Formal Conjectures 主声明取 V : Type。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "H 已经二分时，空 D 给出成本 0。三角形删除一条边即为二分图，且不删边无法二分。",
+      "clause": "edge-deletion",
+      "conclusion": "自然数 sInf 是让 H 可二分的最小删边数。保留的边也可表成同顶点集上的二分子图。",
+      "definitions": "D.ncard 给出实际删除的边数。deleteEdges 保留 H.verts，随后在 H.verts 上的图检查 IsBipartite，也就是可用两色着色。",
+      "dependencies": "SimpleGraph.Subgraph.deleteEdges、Subgraph.coe、SimpleGraph.IsBipartite、Set.ncard。",
+      "hypotheses": "H.verts 有限，D 包含于 H.edgeSet。边集和 D 因而都有限。",
+      "nonvacuity": "删除 H 的全部边后得到保留顶点的空边图，给出一个可行候选。",
+      "quantifiers": "对每个在外层见证中出现的有限子图 H，遍历其边集的每个子集 D。",
+      "scope_and_credit": "Plasma AI 用被删边集编码。Formal Conjectures 用同顶点集上的保留边子图编码，两者在有限顶点的适用范围内给出同一成本。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 时空子图成本为 0。Formal Conjectures 在 n>0 时由 ncard=n 排除无限顶点集，其 n=0 项不影响极限。",
+      "clause": "uniform-bound",
+      "conclusion": "所得函数就是两种语言共同定义的 h_G。对同一顶点集，诱导图的任一可行删边集限制到任意子图仍足以二分，且诱导图也在取值范围内，所以两种最大值相等。",
+      "definitions": "自然数 sSup 作用于 H 的最小删边成本。最大值是对所有该规模 H 均有效的最小统一上界。",
+      "dependencies": "自然数 sSup、Set.Finite、Set.ncard 与 erdos111BipartizationNumber。",
+      "hypotheses": "H.verts.Finite 和 H.verts.ncard = n 固定有限顶点集及其精确大小。每个成本至多为 n(n−1)/2。",
+      "nonvacuity": "ℵ₁ 色图具有无限顶点集，每个有限 n 都有可选顶点集。成本集非空且有界，最大值可达。",
+      "quantifiers": "逐个 n 取 G 的每个恰有 n 个顶点的有限子图 H 的成本，再取最大值。",
+      "scope_and_credit": "对应原刊对同规模全部子图的统一删边界，也与现代索引及固定 Formal Conjectures 的诱导子图表达一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 将 n=0 纳入函数定义的初项，atTop 只考察尾部。负实数阈值也自动满足。",
+      "clause": "full-sequence",
+      "conclusion": "用阈值 C+1 把最终弱不等式改为严格不等式，再乘以正 n。反向除以正 n 即得实数 atTop 极限。",
+      "definitions": "Filter.Tendsto 从自然数的 atTop 到实数的 atTop，表示比值最终超过任意实数阈值。",
+      "dependencies": "自然数到实数的强制转换、实数除法、Filter.Tendsto 与 atTop。",
+      "hypotheses": "对固定的 ℵ₁ 色简单图取极限。展开 atTop 后可取 N ≥ 1 再乘除 n。",
+      "nonvacuity": "每个 N 后都有自然数，且每个规模均有子图。结论要求整段尾部满足同一给定阈值。",
+      "quantifiers": "每个实数 C 都有一个依赖于 G 和 C 的正整数 N，使每个整数 n ≥ N 都满足 h_G(n)>Cn。",
+      "scope_and_credit": "该极限对应 Er87 明示的子问，未指定精确增长率。Plasma AI 在固定 Solution.lean 给出肯定证明，另证任意不可数色图的推广。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a83ea2ceb83dde4e795142572717083d71a361f1d83ba2d67a3a37c933f2bef9",
+  "repository": "lean4human/L4H-20261215-193238-4B0A-ErdosSuperlinearBipartizationEdgeDeletion",
+  "reviewer_operation": "site-review-qN4uSDC6NfHN66kXyeWbwrZfyEf9JvpmB0SUUqkqKtI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Er87 印刷页 225 第 7 问从所有 n 点子图的统一删边界转到色数恰为 ℵ₁，并明写比值趋于无穷。最小界可行，任意其他界逐项支配它，因此冻结命题保留原文的全部条件和结论。Er81 第 VII 节末段前半问每张色数至少 ℵ₁ 的图是否对每个常数 c 都有一个有限见证。该普遍下界可用于删掉任意可数顶点后的余图，由极大不交见证族取得无穷多个同规模见证，再打包补点得到整段尾部的下界。Er81 末段后半另问每个 ε>0 是否存在一张 ℵ₁ 色图具有近线性上界。现代索引的主陈述第二问与冻结目标一致。固定 Formal Conjectures 主声明也表达这一极限。Plasma AI 的固定解答从同一定义和同一色数等式推出该极限。双语陈述与假设的各 13 处公式均用同版 KaTeX 渲染并核对数学含义。",
+  "source_digest": "3721f0e3e6f41ddca6f2959526ccc0a1cf77555ab94fcbc740e7a6b71d91612f",
+  "target_id": "proposition"
+}

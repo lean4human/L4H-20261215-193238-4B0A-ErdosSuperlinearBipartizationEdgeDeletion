@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every simple graph $G$ of chromatic number $\\aleph_1$",
+      "id": "graph",
+      "lean_fragment": "  ∀ (V : Type u) (G : SimpleGraph V), erdos111ChromaticCardinal G = ℵ₁ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\aleph_1$ is the first uncountable cardinal and the chromatic number is the least cardinality of a color set admitting a proper vertex coloring.",
+      "id": "chromatic-number",
+      "lean_fragment": "noncomputable def erdos111ChromaticCardinal {V : Type u} (G : SimpleGraph V) : Cardinal.{u} :=\n  sInf {κ : Cardinal.{u} | ∃ α : Type u, Cardinal.mk α = κ ∧ Nonempty (G.Coloring α)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "can be made bipartite by deleting at most $h_G(n)$ of its edges.",
+      "id": "edge-deletion",
+      "lean_fragment": "noncomputable def erdos111BipartizationNumber {V : Type*} {G : SimpleGraph V}\n    (H : G.Subgraph) : ℕ :=\n  sInf {k : ℕ | ∃ D ⊆ H.edgeSet, D.ncard = k ∧ (H.deleteEdges D).coe.IsBipartite}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个正整数 $n$，令 $h_G(n)$ 为满足下述条件的最小非负整数。$G$ 的每个恰有 $n$ 个顶点的子图，都可以通过删除至多 $h_G(n)$ 条边变成二分图。",
+      "id": "uniform-bound",
+      "lean_fragment": "noncomputable def erdos111DeletionBound {V : Type*} (G : SimpleGraph V) (n : ℕ) : ℕ :=\n  sSup {k : ℕ | ∃ H : G.Subgraph, H.verts.Finite ∧ H.verts.ncard = n ∧\n    erdos111BipartizationNumber H = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "in the sense that $\\displaystyle \\lim_{n\\to\\infty}\\frac{h_G(n)}{n}=+\\infty$. Equivalently, for every real $C$ there is an integer $N\\ge 1$ such that $h_G(n)>Cn$ for every integer $n\\ge N$.",
+      "id": "full-sequence",
+      "lean_fragment": "    Filter.Tendsto (fun n : ℕ => (erdos111DeletionBound G n : ℝ) / n)\n      Filter.atTop Filter.atTop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1c518c443acf9e3cad39daf92c40b149de1b9fa7",
+  "reading": {
+    "en": {
+      "contribution": "This entry isolates the full-sequence claim at the first uncountable chromatic number. It expresses the bound at each size as the maximum, over all subgraphs of that size, of the minimum cost of making one subgraph bipartite.",
+      "credit": "András Hajnal, Endre Szemerédi and Paul Erdős posed the finite-density lower bound by 1981. Erdős recorded the full-sequence conjecture in 1987. Plasma AI found the affirmative proof. Claude Opus 5.5 in Claude Code wrote the complete proof and formalized it under human direction. GPT-6 Astra in Codex contributed to, checked and revised the argument. The project lead checked the formal statements against the problem.",
+      "motivation": "For an uncountably chromatic graph, how many edges can a finite subgraph force us to delete before it becomes bipartite? The 1987 conjecture asks whether the worst cost per vertex eventually exceeds every fixed threshold at the first uncountable chromatic number.",
+      "statement": "Prove that for every simple graph $G$ of chromatic number $\\aleph_1$, the least universal edge-deletion bound for its finite subgraphs grows superlinearly, in the sense that $\\displaystyle \\lim_{n\\to\\infty}\\frac{h_G(n)}{n}=+\\infty$. Equivalently, for every real $C$ there is an integer $N\\ge 1$ such that $h_G(n)>Cn$ for every integer $n\\ge N$.",
+      "title": "Erdős Problem 111 on superlinear edge deletion to make finite subgraphs bipartite"
+    },
+    "zh": {
+      "contribution": "本条目固定第一不可数色数下的全序列极限。对于每个规模，先求每个子图二分化所需的最少删边数，再取这些成本的最大值。",
+      "credit": "András Hajnal、Endre Szemerédi 与 Paul Erdős 至迟在 1981 年提出了有限密度下界。Erdős 于 1987 年记录了全序列猜想。Plasma AI 给出肯定证明。Claude Opus 5.5 在 Claude Code 中写成完整证明，并在人类指导下完成 Lean 形式化。GPT-6 Astra 在 Codex 中参与推导、核查并修订论证。项目负责人将形式陈述与原题对读。",
+      "motivation": "在不可数色图中，要把某个有限子图变成二分图，可能必须删掉多少条边？1987 年的猜想问，当色数为第一不可数基数时，最坏情形下每个顶点平均所需的删边数，是否最终超过任意给定阈值。",
+      "statement": "证明对每个色数为 $\\aleph_1$ 的简单图 $G$，其有限子图二分化所需删边数的最小统一上界超线性增长，即 $\\displaystyle \\lim_{n\\to\\infty}\\frac{h_G(n)}{n}=+\\infty$。等价地，对每个实数 $C$，存在整数 $N\\ge 1$，使得每个整数 $n\\ge N$ 都满足 $h_G(n)>Cn$。",
+      "title": "Erdős 第 111 问的有限子图二分化删边数超线性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-193238-4B0A-ErdosSuperlinearBipartizationEdgeDeletion",
+  "review_scope": {
+    "boundary_cases": "已二分图的成本为 0。n=0 是 Lean 定义的初项，不影响 atTop；将阈值位置增至至少 1 后可在正 n 上乘除。",
+    "correspondence": {
+      "conclusion": "每个实数 C 都有一个正整数 N，使对所有 n ≥ N 有 h_G(n)>Cn。",
+      "correspondence": "任何统一界都逐项大于等于 h_G，而 h_G 本身是统一界。因此直接要求最小界的比值趋于正无穷等价于原刊所述的任意可行界均发散。正 n 上的乘除给出两种极限表述的等价。",
+      "definitions": "对每个固定规模，h_G(n) 是所有该规模子图的最小二分化删边成本的最大值，也就是最小可行统一界。",
+      "hypotheses": "G 为任意简单图，色数恰为 ℵ₁。Lean 对顶点类型的宇宙多态，颜色类型在相同宇宙中取最小基数。",
+      "reviewer": "site-review-qN4uSDC6NfHN66kXyeWbwrZfyEf9JvpmB0SUUqkqKtI",
+      "scope": "本题只固定 Er87 的 ℵ₁ 色全序列下界。原刊的 ℵ₀ 色存在问、最优增长率，以及 Er81 的任意正指数余量存在上界，分别有各自的量词或结论。",
+      "source_statement": "Erdős 1987 年原刊印刷页 225，第 7 问第二段在色数为 ℵ₁ 时写道 “and we conjecture that for any such h(n), h(n)/n → ∞.” 此处沿用上段针对每个 n 点子图的统一删边界。"
+    },
+    "dependencies": "Mathlib 提供 SimpleGraph、着色、Subgraph、Set.ncard、Cardinal 和 Filter.atTop。三个辅助定义与固定 Plasma AI 声明展开对应。",
+    "domains": "简单图顶点在 Type u，颜色基数在 Cardinal.{u}。边是无序顶点对。子图规模和删边数为自然数，比值及阈值为实数。",
+    "nonvacuity": "具有 ℵ₁ 个顶点的完全图见证色数条件可满足。每个有限规模都存在子图，删除全部边保证局部可行，有限的边数上界保证最大值可达。",
+    "preparer": "site-publication-1c518c443acf9e3cad39daf92c40b149de1b9fa7",
+    "reviewer": "site-review-qN4uSDC6NfHN66kXyeWbwrZfyEf9JvpmB0SUUqkqKtI",
+    "source_sha256": "3721f0e3e6f41ddca6f2959526ccc0a1cf77555ab94fcbc740e7a6b71d91612f",
+    "target_digest": "f427583d788d0960d80a35f20e05c6cb3ae4369be4c0caeed27ec92b7621185a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "András Hajnal",
+      "Endre Szemerédi",
+      "Paul Erdős"
+    ],
+    "locator": "Problem 7, printed page 225 (PDF page 3), the superlinear edge-deletion conjecture in the paragraph on the first uncountable chromatic number.",
+    "path": "README.md",
+    "prior_credit": "Hajnal, Szemerédi and Erdős posed the finite-density lower-bound form by 1981. Erdős recorded their full-sequence conjecture in 1987. Plasma AI supplied the affirmative Lean proof. Claude Opus 5.5 in Claude Code wrote the complete argument and formalized it under human direction. GPT-6 Astra in Codex contributed to, checked and revised the argument.",
+    "revision": "1c518c443acf9e3cad39daf92c40b149de1b9fa7",
+    "sha256": "3721f0e3e6f41ddca6f2959526ccc0a1cf77555ab94fcbc740e7a6b71d91612f"
+  },
+  "source_digest": "3721f0e3e6f41ddca6f2959526ccc0a1cf77555ab94fcbc740e7a6b71d91612f",
+  "sources": {
+    "README.md": {
+      "sha256": "3721f0e3e6f41ddca6f2959526ccc0a1cf77555ab94fcbc740e7a6b71d91612f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- SPDX-License-Identifier: Apache-2.0\n-- Definitions adapted from Plasma AI, plasma-ai/erdos-111 at\n-- a65c9f85709061da48af73dd3d4d1ed93c79d2aa, Challenge.lean.\n\nopen scoped Cardinal\n\nuniverse u\n\n/-- The minimum number of edges to delete from a finite subgraph to make it bipartite. -/\nnoncomputable def erdos111BipartizationNumber {V : Type*} {G : SimpleGraph V}\n    (H : G.Subgraph) : ℕ :=\n  sInf {k : ℕ | ∃ D ⊆ H.edgeSet, D.ncard = k ∧ (H.deleteEdges D).coe.IsBipartite}\n\n/-- The least deletion bound that works for every subgraph on exactly `n` vertices. -/\nnoncomputable def erdos111DeletionBound {V : Type*} (G : SimpleGraph V) (n : ℕ) : ℕ :=\n  sSup {k : ℕ | ∃ H : G.Subgraph, H.verts.Finite ∧ H.verts.ncard = n ∧\n    erdos111BipartizationNumber H = k}\n\n/-- The least cardinality of a color type that admits a proper coloring. -/\nnoncomputable def erdos111ChromaticCardinal {V : Type u} (G : SimpleGraph V) : Cardinal.{u} :=\n  sInf {κ : Cardinal.{u} | ∃ α : Type u, Cardinal.mk α = κ ∧ Nonempty (G.Coloring α)}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type u) (G : SimpleGraph V), erdos111ChromaticCardinal G = ℵ₁ →\n    Filter.Tendsto (fun n : ℕ => (erdos111DeletionBound G n : ℝ) / n)\n      Filter.atTop Filter.atTop\n",
+    "state": "preparing",
+    "target_digest": "f427583d788d0960d80a35f20e05c6cb3ae4369be4c0caeed27ec92b7621185a"
+  },
+  "target_id": "proposition"
+}

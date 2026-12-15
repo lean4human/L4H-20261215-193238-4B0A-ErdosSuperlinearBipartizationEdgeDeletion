@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "f427583d788d0960d80a35f20e05c6cb3ae4369be4c0caeed27ec92b7621185a",
-      "source": {
-        "revision": "1c518c443acf9e3cad39daf92c40b149de1b9fa7",
-        "path": "README.md",
-        "sha256": "3721f0e3e6f41ddca6f2959526ccc0a1cf77555ab94fcbc740e7a6b71d91612f",
-        "authors": [
-          "András Hajnal",
-          "Endre Szemerédi",
-          "Paul Erdős"
-        ],
-        "locator": "Problem 7, printed page 225 (PDF page 3), the superlinear edge-deletion conjecture in the paragraph on the first uncountable chromatic number.",
-        "prior_credit": "Hajnal, Szemerédi and Erdős posed the finite-density lower-bound form by 1981. Erdős recorded their full-sequence conjecture in 1987. Plasma AI supplied the affirmative Lean proof. Claude Opus 5.5 in Claude Code wrote the complete argument and formalized it under human direction. GPT-6 Astra in Codex contributed to, checked and revised the argument."
-      },
       "reading": {
         "en": {
           "statement": "Prove that for every simple graph $G$ of chromatic number $\\aleph_1$, the least universal edge-deletion bound for its finite subgraphs grows superlinearly, in the sense that $\\displaystyle \\lim_{n\\to\\infty}\\frac{h_G(n)}{n}=+\\infty$. Equivalently, for every real $C$ there is an integer $N\\ge 1$ such that $h_G(n)>Cn$ for every integer $n\\ge N$.",
@@ -37,7 +23,45 @@
           "title": "Erdős 第 111 问的有限子图二分化删边数超线性猜想",
           "value": "该命题给定顶点数后考察所有子图中二分化所需的最大删边数。其极限刻画第一不可数色数的图在每个充分大规模上都突破任意固定线性删边界的现象。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "已二分图的成本为 0。n=0 是 Lean 定义的初项，不影响 atTop；将阈值位置增至至少 1 后可在正 n 上乘除。",
+        "correspondence": {
+          "conclusion": "每个实数 C 都有一个正整数 N，使对所有 n ≥ N 有 h_G(n)>Cn。",
+          "correspondence": "任何统一界都逐项大于等于 h_G，而 h_G 本身是统一界。因此直接要求最小界的比值趋于正无穷等价于原刊所述的任意可行界均发散。正 n 上的乘除给出两种极限表述的等价。",
+          "definitions": "对每个固定规模，h_G(n) 是所有该规模子图的最小二分化删边成本的最大值，也就是最小可行统一界。",
+          "hypotheses": "G 为任意简单图，色数恰为 ℵ₁。Lean 对顶点类型的宇宙多态，颜色类型在相同宇宙中取最小基数。",
+          "reviewer": "site-review-qN4uSDC6NfHN66kXyeWbwrZfyEf9JvpmB0SUUqkqKtI",
+          "scope": "本题只固定 Er87 的 ℵ₁ 色全序列下界。原刊的 ℵ₀ 色存在问、最优增长率，以及 Er81 的任意正指数余量存在上界，分别有各自的量词或结论。",
+          "source_statement": "Erdős 1987 年原刊印刷页 225，第 7 问第二段在色数为 ℵ₁ 时写道 “and we conjecture that for any such h(n), h(n)/n → ∞.” 此处沿用上段针对每个 n 点子图的统一删边界。"
+        },
+        "dependencies": "Mathlib 提供 SimpleGraph、着色、Subgraph、Set.ncard、Cardinal 和 Filter.atTop。三个辅助定义与固定 Plasma AI 声明展开对应。",
+        "domains": "简单图顶点在 Type u，颜色基数在 Cardinal.{u}。边是无序顶点对。子图规模和删边数为自然数，比值及阈值为实数。",
+        "evidence": {
+          "audit_sha256": "6dfadfab20dfebc15482c936773104c1bdbba1db42fad51c7929fcb1caf6b0cd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a83ea2ceb83dde4e795142572717083d71a361f1d83ba2d67a3a37c933f2bef9"
+        },
+        "nonvacuity": "具有 ℵ₁ 个顶点的完全图见证色数条件可满足。每个有限规模都存在子图，删除全部边保证局部可行，有限的边数上界保证最大值可达。",
+        "preparer": "site-publication-1c518c443acf9e3cad39daf92c40b149de1b9fa7",
+        "reviewer": "site-review-qN4uSDC6NfHN66kXyeWbwrZfyEf9JvpmB0SUUqkqKtI",
+        "source_sha256": "3721f0e3e6f41ddca6f2959526ccc0a1cf77555ab94fcbc740e7a6b71d91612f",
+        "target_digest": "f427583d788d0960d80a35f20e05c6cb3ae4369be4c0caeed27ec92b7621185a"
+      },
+      "source": {
+        "authors": [
+          "András Hajnal",
+          "Endre Szemerédi",
+          "Paul Erdős"
+        ],
+        "locator": "Problem 7, printed page 225 (PDF page 3), the superlinear edge-deletion conjecture in the paragraph on the first uncountable chromatic number.",
+        "path": "README.md",
+        "prior_credit": "Hajnal, Szemerédi and Erdős posed the finite-density lower-bound form by 1981. Erdős recorded their full-sequence conjecture in 1987. Plasma AI supplied the affirmative Lean proof. Claude Opus 5.5 in Claude Code wrote the complete argument and formalized it under human direction. GPT-6 Astra in Codex contributed to, checked and revised the argument.",
+        "revision": "1c518c443acf9e3cad39daf92c40b149de1b9fa7",
+        "sha256": "3721f0e3e6f41ddca6f2959526ccc0a1cf77555ab94fcbc740e7a6b71d91612f"
+      },
+      "state": "ready",
+      "target_digest": "f427583d788d0960d80a35f20e05c6cb3ae4369be4c0caeed27ec92b7621185a"
     }
   }
 }
