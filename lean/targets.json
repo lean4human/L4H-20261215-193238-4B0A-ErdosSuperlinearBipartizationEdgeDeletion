@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "f427583d788d0960d80a35f20e05c6cb3ae4369be4c0caeed27ec92b7621185a",
       "source": {
-        "revision": "09044e6f19b50dd96492c9c393f524095337c407",
+        "revision": "1c518c443acf9e3cad39daf92c40b149de1b9fa7",
         "path": "README.md",
-        "sha256": "1238741d58f7d34ab43c53c65442e4a0c6aecd10e9b64494bd6921ab6781e6d0",
+        "sha256": "3721f0e3e6f41ddca6f2959526ccc0a1cf77555ab94fcbc740e7a6b71d91612f",
         "authors": [
           "András Hajnal",
           "Endre Szemerédi",
